@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chat Seth — WhatsApp AI Automation Platform for Retail & Local Businesses</title>
-  <meta name="description" content="Automate customer orders, catalog inquiries, bookings, and 24/7 WhatsApp support for your retail store or local business with Chat Seth AI." />
+  <meta name="description" content="Automate product inquiries, inventory checks, orders, bookings, and 24/7 customer support inside WhatsApp with Chat Seth AI." />
   <style>
     :root {
       --bg: #ffffff;
       --surface: #f8fafc;
+      --card: #ffffff;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
@@ -20,6 +21,7 @@
       --wa-out: #dcf8c6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
@@ -32,10 +34,10 @@
     /* Navbar */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 18px;
     }
     .nav-wrap {
       max-width: 1120px; margin: 0 auto;
@@ -47,6 +49,8 @@
       background: var(--green); color: #fff;
       display: flex; align-items: center; justify-content: center; font-size: 18px;
     }
+    .nav-links { display: none; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
     .btn-outline {
       padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
@@ -58,45 +62,51 @@
     }
 
     /* Hero */
-    .hero { max-width: 1120px; margin: 0 auto; padding: 48px 20px 24px; text-align: center; }
+    .hero { max-width: 1080px; margin: 0 auto; padding: 44px 20px 24px; text-align: center; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--green-soft); color: var(--green);
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.5px; margin-bottom: 18px;
+      letter-spacing: 0.5px; margin-bottom: 16px; border: 1px solid #bbf7d0;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-bright); }
-    h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; color: #0f172a; }
-    .hero p { max-width: 640px; margin: 0 auto 24px; color: var(--muted); font-size: 16px; }
-    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    h1 { font-size: clamp(30px, 5vw, 50px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .hero p { max-width: 650px; margin: 0 auto 24px; color: var(--muted); font-size: 16px; }
+    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
     .btn-lg { padding: 13px 24px; font-size: 15px; border-radius: 12px; font-weight: 700; }
 
-    /* 5-Phone Auto Right-to-Left Slider */
-    .slider-section { padding: 10px 0 48px; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
-    .slider-label { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
-    .marquee-wrapper {
-      width: 100%; overflow: hidden; position: relative; padding: 10px 0;
+    /* Trust Strip */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      max-width: 720px; margin: 0 auto 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px 12px;
     }
+    .stat-num { font-size: 20px; font-weight: 800; color: var(--green); }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* 5-Phone Auto Right-to-Left Slider */
+    .slider-section { padding: 16px 0 52px; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
+    .slider-label { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+    .marquee-wrapper { width: 100%; overflow: hidden; position: relative; padding: 8px 0; }
     .marquee-track {
-      display: flex; gap: 24px; width: max-content;
-      animation: slideRTL 32s linear infinite;
+      display: flex; gap: 22px; width: max-content;
+      animation: slideRTL 34s linear infinite;
     }
     .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
     @keyframes slideRTL {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-
-    /* Realistic Phone Mockup */
     .phone-card {
-      width: 290px; flex-shrink: 0;
+      width: 288px; flex-shrink: 0;
       background: #111827; border-radius: 36px; padding: 10px;
       box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
       border: 2px solid #1f2937;
     }
     .phone-screen {
       background: var(--wa-bg); border-radius: 28px; overflow: hidden;
-      display: flex; flex-direction: column; height: 470px;
+      display: flex; flex-direction: column; height: 465px;
     }
     .wa-top {
       background: var(--wa-header); color: #fff; padding: 14px 14px 12px;
@@ -109,10 +119,7 @@
     }
     .wa-title { font-size: 13px; font-weight: 700; line-height: 1.2; text-align: left; }
     .wa-sub { font-size: 10px; color: #a7f3d0; text-align: left; }
-    .wa-chat {
-      padding: 12px; display: flex; flex-direction: column; gap: 9px;
-      font-size: 12px; text-align: left; flex: 1;
-    }
+    .wa-chat { padding: 12px; display: flex; flex-direction: column; gap: 9px; font-size: 12px; text-align: left; flex: 1; }
     .wa-day {
       align-self: center; background: #e2e8f0; color: #475569;
       font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 8px;
@@ -125,41 +132,76 @@
     .msg-out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 2px; }
     .ai-tag { font-size: 9px; font-weight: 800; color: var(--green); display: block; margin-bottom: 2px; }
     .msg-time { display: block; text-align: right; font-size: 9px; color: #64748b; margin-top: 3px; }
-        /* AI Demo Video Section */
-    .video-section { max-width: 960px; margin: 0 auto; padding: 56px 20px; text-align: center; }
-    .video-section h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; margin-bottom: 10px; }
-    .video-section p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 15px; }
+        /* Section Headings */
+    .sec { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+    .sec-head h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Features & How It Works Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--green-soft); color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px; font-weight: 700;
+    }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    /* Interactive AI Demo Video Section */
     .video-frame {
-      position: relative; border-radius: 20px; overflow: hidden;
+      position: relative; border-radius: 22px; overflow: hidden;
       background: #090d16; border: 1px solid #1e293b;
       box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
-      aspect-ratio: 16 / 9; max-width: 820px; margin: 0 auto;
+      aspect-ratio: 16 / 10; max-width: 820px; margin: 0 auto;
     }
+    @media (min-width: 768px) { .video-frame { aspect-ratio: 16 / 9; } }
     .video-frame video, .video-frame iframe {
       width: 100%; height: 100%; object-fit: cover; border: none; display: block;
     }
     .sim-player {
       position: absolute; inset: 0; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 20px;
-      background: radial-gradient(circle at top right, #064e3b, #090d16 70%);
+      justify-content: space-between; padding: 18px;
+      background: radial-gradient(circle at top right, #064e3b, #090d16 72%);
       color: #fff; text-align: left;
     }
-    .sim-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #a7f3d0; }
-    .rec-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(22,163,74,0.2); border: 1px solid #16a34a; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #a7f3d0; }
+    .rec-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(22,163,74,0.22); border: 1px solid #16a34a; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
     .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
     .sim-stage {
-      max-width: 540px; margin: auto; width: 100%;
-      background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(255,255,255,0.12);
+      max-width: 560px; margin: auto; width: 100%;
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(255,255,255,0.14);
       border-radius: 16px; padding: 18px; backdrop-filter: blur(8px);
     }
-    .sim-caption { font-size: 13px; color: #38bdf8; font-weight: 700; margin-bottom: 8px; }
-    .sim-bubble { font-size: 14px; line-height: 1.5; color: #f8fafc; min-height: 66px; }
+    .sim-caption { font-size: 12px; color: #38bdf8; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .sim-bubble { font-size: 14px; line-height: 1.55; color: #f8fafc; min-height: 68px; }
     .sim-bar-wrap { width: 100%; height: 4px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; margin-top: 12px; }
-    .sim-bar { height: 100%; width: 0%; background: #22c55e; transition: width 0.3s linear; }
+    .sim-bar { height: 100%; width: 33%; background: #22c55e; transition: width 0.35s linear; }
 
-    /* Form & Info Grid */
-    .contact-section { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    /* Pricing & FAQ */
+    .price-card { border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: #fff; }
+    .price-card.featured { border: 2px solid var(--green-bright); background: #f0fdf4; position: relative; }
+    .price-tag { font-size: 30px; font-weight: 800; margin: 10px 0; color: var(--text); }
+    .price-tag span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .feat-list { list-style: none; margin: 16px 0 22px; font-size: 14px; color: var(--muted); }
+    .feat-list li { padding: 6px 0; }
+    .feat-list li::before { content: "✓ "; color: var(--green-bright); font-weight: 800; }
+
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; font-size: 15px; cursor: pointer; }
+    details p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    /* Contact & Form */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; }
     .info-card, .form-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -169,9 +211,9 @@
     .info-item:last-child { border-bottom: none; }
     .info-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .info-item p { font-size: 14px; color: var(--muted); }
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 15px; }
     .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .field input, .field select, .field textarea {
+    .field input, .field select {
       width: 100%; padding: 12px 14px; border-radius: 10px;
       border: 1px solid #cbd5e1; font-size: 14px; background: #fff;
     }
@@ -190,6 +232,12 @@
       <span class="brand-icon">💬</span>
       <span>Chat Seth</span>
     </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#ai-video">AI Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#demo-form">Contact</a>
+    </nav>
     <div class="nav-actions">
       <a href="/app.html" class="btn-outline">Merchant Console</a>
       <a href="#demo-form" class="btn-primary">Live Bot</a>
@@ -198,15 +246,20 @@
 </header>
 
 <section class="hero">
-  <div class="badge"><span class="dot"></span> LIVE AI BOT</div>
-  <h1>Turn WhatsApp Into Your 24/7 AI Sales &amp; Support Desk.</h1>
-  <p>Chat Seth automates product catalogs, order booking, appointment scheduling, and instant customer replies for Indian retail stores and local businesses.</p>
+  <div class="badge"><span class="dot"></span> LIVE AI BOT &bull; WHATSAPP BUSINESS API</div>
+  <h1>Your 24/7 AI Store Manager Inside WhatsApp.</h1>
+  <p>Chat Seth automates catalog inquiries, live inventory checks, order booking, appointment slots, and Hindi/English customer replies for Indian retail &amp; local businesses.</p>
   <div class="hero-cta">
-    <a href="#demo-form" class="btn-primary btn-lg">Test Live WhatsApp Bot</a>
-    <a href="#ai-video" class="btn-outline btn-lg">Watch AI Demo</a>
+    <a href="#demo-form" class="btn-primary btn-lg">Try Live WhatsApp Bot</a>
+    <a href="#ai-video" class="btn-outline btn-lg">Watch AI Walkthrough</a>
+  </div>
+  <div class="stats-bar">
+    <div><div class="stat-num">&lt; 1.5s</div><div class="stat-lbl">Instant AI Reply</div></div>
+    <div><div class="stat-num">24 / 7</div><div class="stat-lbl">Automated Orders</div></div>
+    <div><div class="stat-num">Hindi + EN</div><div class="stat-lbl">Hinglish Native</div></div>
   </div>
 </section>
- <!-- 5-Phone Automatic Right-to-Left Slider -->
+  <!-- 5-Phone Automatic Right-to-Left Slider -->
 <section class="slider-section">
   <div class="slider-label">Live AI Conversations Across 5 Business Categories</div>
   <div class="marquee-wrapper">
@@ -297,7 +350,7 @@
         </div>
       </div>
 
-      <!-- Duplicate Set for Seamless Infinite Right-to-Left Loop -->
+      <!-- Duplicate Set for Seamless Infinite Loop -->
       <div class="phone-card">
         <div class="phone-screen">
           <div class="wa-top">
@@ -382,13 +435,56 @@
   </div>
 </section>
 
+<!-- Features Section -->
+<section id="features" class="sec">
+  <div class="sec-head">
+    <div class="badge"><span class="dot"></span> PLATFORM CAPABILITIES</div>
+    <h2>Everything Your Local Business Needs on WhatsApp</h2>
+    <p>Built specifically for Indian merchants to turn casual WhatsApp chats into confirmed orders without manual typing.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h3>Live Inventory &amp; Price Sync</h3>
+      <p>Upload your catalog once—Chat Seth AI automatically checks stock availability, pack sizes, and live MRP before replying.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗣️</div>
+      <h3>Hinglish &amp; Regional Fluency</h3>
+      <p>Understands natural customer messages in English, Hindi, and Hinglish—including typos and mixed product lists.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛒</div>
+      <h3>1-Tap Order &amp; Slot Booking</h3>
+      <p>Captures customer name, delivery address, or appointment slot automatically and logs it inside your Merchant Console.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💳</div>
+      <h3>UPI &amp; COD Checkout Links</h3>
+      <p>Generates instant payment summaries with UPI QR/link or Cash-on-Delivery confirmation right inside the chat thread.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔔</div>
+      <h3>Smart Abandoned Cart Nudges</h3>
+      <p>Follows up politely when a customer asks for a price but forgets to confirm their order—boosting conversion by up to 35%.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Real-Time Merchant Console</h3>
+      <p>Track daily leads, confirmed orders, top-requested items, and takeover any chat manually in one click.</p>
+    </div>
+  </div>
+</section>
+
 <!-- AI Product Walkthrough Video Section -->
-<section id="ai-video" class="video-section">
-  <div class="badge"><span class="dot"></span> AI WALKTHROUGH</div>
-  <h2>See How Chat Seth Automates Every Customer Query</h2>
-  <p>Watch our AI agent read store inventory, quote live prices in Hindi &amp; English, and confirm orders inside WhatsApp in under 3 seconds.</p>
+<section id="ai-video" class="sec">
+  <div class="sec-head">
+    <div class="badge"><span class="dot"></span> AI WALKTHROUGH</div>
+    <h2>See Chat Seth AI Handle a Real Store Order</h2>
+    <p>Watch how our neural engine reads inventory, calculates bills, and confirms home delivery in under 3 seconds.</p>
+  </div>
   <div class="video-frame">
-    <!-- Note: Jab aap apna AI MP4 video bana lein, toh neeche wali video tag uncomment karke src mein apna video link daal dein -->
+    <!-- Optional: Replace with your hosted AI MP4 file anytime -->
     <!-- <video src="YOUR_AI_VIDEO_URL.mp4" autoplay muted loop playsinline controls></video> -->
     <div class="sim-player" id="ai-sim-player">
       <div class="sim-top">
@@ -396,7 +492,7 @@
         <span>00:15 &bull; HD 1080p</span>
       </div>
       <div class="sim-stage">
-        <div class="sim-caption" id="sim-step-title">Step 1: Customer Sends Voice/Text Query on WhatsApp</div>
+        <div class="sim-caption" id="sim-step-title">Step 1: Customer Sends Message on WhatsApp</div>
         <div class="sim-bubble" id="sim-step-text">"Bhaiya, 5 kg Aashirvaad Atta aur 2 litre Fortune oil ka rate kya hai? Home delivery ho jayegi?"</div>
         <div class="sim-bar-wrap"><div class="sim-bar" id="sim-progress"></div></div>
       </div>
@@ -407,13 +503,85 @@
     </div>
   </div>
 </section>
-  <!-- Live Demo Form & Contact Section -->
-<section id="demo-form" class="contact-section">
+  <!-- Pricing Plans -->
+<section id="pricing" class="sec">
+  <div class="sec-head">
+    <div class="badge"><span class="dot"></span> SIMPLE PRICING</div>
+    <h2>Start Free, Scale As Your Orders Grow</h2>
+    <p>Transparent monthly plans designed for single shops, multi-branch retailers, and growing franchises.</p>
+  </div>
+  <div class="grid-3">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <p style="font-size:13px; color:var(--muted);">For new shops testing WhatsApp AI</p>
+      <div class="price-tag">₹0 <span>/ 14-day trial</span></div>
+      <ul class="feat-list">
+        <li>Up to 250 AI customer replies</li>
+        <li>50 catalog items &amp; price sync</li>
+        <li>English &amp; Hinglish support</li>
+        <li>Basic order capture alerts</li>
+      </ul>
+      <a href="#demo-form" class="btn-outline" style="display:block; text-align:center;">Start Free Trial</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="badge" style="margin-bottom:8px;">MOST POPULAR</div>
+      <h3>Growth Store</h3>
+      <p style="font-size:13px; color:var(--muted);">For busy retail, pharmacy &amp; salons</p>
+      <div class="price-tag">₹999 <span>/ month</span></div>
+      <ul class="feat-list">
+        <li>Up to 3,000 AI conversations/mo</li>
+        <li>Unlimited catalog SKUs &amp; live stock</li>
+        <li>Automated UPI &amp; COD order links</li>
+        <li>Full Merchant Console access</li>
+      </ul>
+      <a href="#demo-form" class="btn-primary" style="display:block; text-align:center;">Get Growth Plan</a>
+    </div>
+
+    <div class="price-card">
+      <h3>Enterprise / Multi-Store</h3>
+      <p style="font-size:13px; color:var(--muted);">For chains &amp; custom ERP workflows</p>
+      <div class="price-tag">Custom <span>/ month</span></div>
+      <ul class="feat-list">
+        <li>Unlimited AI replies &amp; branches</li>
+        <li>POS / Billing software API sync</li>
+        <li>Custom voice-note transcription</li>
+        <li>Dedicated priority onboarding</li>
+      </ul>
+      <a href="#demo-form" class="btn-outline" style="display:block; text-align:center;">Talk to Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="sec" style="padding-top:16px;">
+  <div class="sec-head">
+    <div class="badge"><span class="dot"></span> FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div style="max-width:760px; margin:0 auto;">
+    <details open>
+      <summary>Do I need a new WhatsApp number for Chat Seth?</summary>
+      <p>You can connect an existing business number via the official WhatsApp Cloud API or start with a dedicated store number in under 10 minutes.</p>
+    </details>
+    <details>
+      <summary>Can the AI reply in Hindi and Hinglish?</summary>
+      <p>Yes. Chat Seth natively understands Hinglish, Hindi, and English—so when a customer asks "5 kg atta kitne ka hai?", it replies accurately in the same language.</p>
+    </details>
+    <details>
+      <summary>How do I update product prices or mark items out of stock?</summary>
+      <p>Log into the Merchant Console anytime from your phone to edit prices, toggle stock availability, or take over a live customer chat manually.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Live Demo Form & Contact Section -->
+<section id="demo-form" class="sec">
   <div class="grid-2">
     <div class="info-card">
       <div class="badge"><span class="dot"></span> LIVE AI BOT</div>
       <h2 style="font-size:26px; font-weight:800; margin-bottom:10px;">Send your details directly to the Chat Seth AI Bot.</h2>
-      <p style="color:var(--muted); font-size:14px; margin-bottom:18px;">Fill in your store details—your request is sent directly to our automated WhatsApp AI Bot to initialize a live demo.</p>
+      <p style="color:var(--muted); font-size:14px; margin-bottom:18px;">Fill in your store details below—your request is sent directly to our automated WhatsApp AI Bot to initialize a live demo.</p>
       <div class="info-item">
         <h4>Automated WhatsApp Bot</h4>
         <p>Instant response and live store simulation inside WhatsApp.</p>
@@ -516,7 +684,7 @@
   // AI Walkthrough Video Simulator Loop
   const simSteps = [
     {
-      title: "Step 1: Customer Sends Voice/Text Query on WhatsApp",
+      title: "Step 1: Customer Sends Message on WhatsApp",
       text: '"Bhaiya, 5 kg Aashirvaad Atta aur 2 litre Fortune oil ka rate kya hai? Home delivery ho jayegi?"',
       prog: "33%"
     },
