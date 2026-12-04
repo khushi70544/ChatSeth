@@ -349,5 +349,57 @@
     window.open(url, '_blank');
   });
 </script>
+  <!-- ChatSeth Professional Footer & Legal Modals -->
+<footer style="background:#090d16; color:#94a3b8; border-top:1px solid #1e293b; padding:32px 20px; text-align:center; font-family:system-ui,-apple-system,sans-serif; font-size:14px; margin-top:40px;">
+  <div style="max-width:900px; margin:0 auto;">
+    <p style="color:#f8fafc; font-weight:600; font-size:16px; margin:0 0 8px;">ChatSeth</p>
+    <p style="margin:0 0 16px;">WhatsApp AI Automation Platform for Retail &amp; Local Businesses</p>
+    <p style="margin:0 0 16px;">
+      Contact &amp; Support: <a href="mailto:support@chatseth.com" style="color:#38bdf8; text-decoration:none;">support@chatseth.com</a>
+    </p>
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-bottom:16px;">
+      <a href="#privacy" onclick="document.getElementById('cs-privacy-modal').style.display='flex'; return false;" style="color:#cbd5e1; text-decoration:underline; cursor:pointer;">Privacy Policy</a>
+      <a href="#terms" onclick="document.getElementById('cs-terms-modal').style.display='flex'; return false;" style="color:#cbd5e1; text-decoration:underline; cursor:pointer;">Terms of Service</a>
+    </div>
+    <p style="font-size:12px; color:#64748b; margin:0;">&copy; 2026 ChatSeth. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Privacy Policy Modal -->
+<div id="cs-privacy-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:12px; max-width:600px; width:100%; max-height:80vh; overflow-y:auto; padding:24px; text-align:left; font-family:system-ui,-apple-system,sans-serif;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color:#fff; font-size:18px;">Privacy Policy</h3>
+      <button onclick="document.getElementById('cs-privacy-modal').style.display='none'" style="background:none; border:none; color:#94a3b8; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+    <p style="font-size:13px; line-height:1.6; color:#cbd5e1;">
+      <strong>Effective Date:</strong> December 2026<br><br>
+      ChatSeth ("we", "our", or "us") operates https://chatseth.com and provides AI-powered WhatsApp automation tools for businesses.<br><br>
+      <strong>1. Information We Collect:</strong> We collect business contact details (name, email, phone number) and message metadata strictly necessary to deliver automated customer responses.<br>
+      <strong>2. How We Use Data:</strong> Data is used solely to operate, maintain, and improve our AI assistant services. We never sell user or customer data to third parties.<br>
+      <strong>3. Data Security &amp; Retention:</strong> All communications are processed securely using encrypted cloud infrastructure. Users may request data deletion anytime.<br>
+      <strong>4. Contact Us:</strong> For privacy inquiries or data deletion requests, email us at <a href="mailto:support@chatseth.com" style="color:#38bdf8;">support@chatseth.com</a>.
+    </p>
+  </div>
+</div>
+
+<!-- Terms of Service Modal -->
+<div id="cs-terms-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:12px; max-width:600px; width:100%; max-height:80vh; overflow-y:auto; padding:24px; text-align:left; font-family:system-ui,-apple-system,sans-serif;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color:#fff; font-size:18px;">Terms of Service</h3>
+      <button onclick="document.getElementById('cs-terms-modal').style.display='none'" style="background:none; border:none; color:#94a3b8; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+    <p style="font-size:13px; line-height:1.6; color:#cbd5e1;">
+      <strong>Last Updated:</strong> December 2026<br><br>
+      By accessing https://chatseth.com or using ChatSeth services, you agree to these Terms of Service.<br><br>
+      <strong>1. Service Scope:</strong> ChatSeth provides AI-based customer messaging and automation tools for businesses.<br>
+      <strong>2. Acceptable Use:</strong> Users must comply with WhatsApp Business Policies and applicable laws. Spam, unauthorized bulk messaging, or unlawful content is strictly prohibited.<br>
+      <strong>3. Limitation of Liability:</strong> Services are provided "as is." ChatSeth is not liable for indirect damages or third-party API downtime.<br>
+      <strong>4. Support:</strong> For account or billing questions, contact <a href="mailto:support@chatseth.com" style="color:#38bdf8;">support@chatseth.com</a>.
+    </p>
+  </div>
+</div>
+  
 </body>
 </html>
