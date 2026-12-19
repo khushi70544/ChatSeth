@@ -1,343 +1,606 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHATSETH — AI-Powered Conversational Automation for Businesses</title>
-    <meta name="description" content="Automate customer support, lead qualification, and workflows across WhatsApp and Web using intelligent AI assistants built on AWS.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHATSETH — AI-Powered Conversational Automation for Businesses</title>
+<meta name="description" content="CHATSETH automates customer support, lead qualification, and operational workflows across WhatsApp and Web with intelligent, context-aware AI assistants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0a7c5c; --green-dark:#075e45; --green-deep:#064e3a;
+  --mint:#e7f4ef; --mint-2:#f2f8f5;
+  --ink:#0b1512; --body:#3d4a44; --muted:#68766f;
+  --border:#e2eae5; --soft:#f7faf8; --amber:#e8930c;
+  --radius:20px; --shadow:0 1px 2px rgba(11,21,18,.04),0 12px 32px -12px rgba(11,21,18,.12);
+  --shadow-lg:0 2px 4px rgba(11,21,18,.05),0 24px 48px -16px rgba(11,21,18,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--body);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{color:var(--ink);line-height:1.12;letter-spacing:-.02em}
+a{color:var(--green);text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(10,124,92,.45);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:800;margin-bottom:14px}
+.sec-head p{font-size:1.06rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.98rem;padding:13px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease;font-family:inherit}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-dark)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{border-color:#c4d4ca;background:var(--mint-2)}
+.btn:active{transform:scale(.98)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:.04em;color:var(--ink)}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;flex:none}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{color:var(--body);font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:var(--green)}
+.nav .btn{padding:9px 20px;font-size:.92rem}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--border);border-radius:10px;width:42px;height:42px;font-size:1.15rem;cursor:pointer;color:var(--ink)}
+.mobile-menu{display:none;border-top:1px solid var(--border);padding:14px 20px 20px;background:#fff}
+.mobile-menu a{display:block;padding:11px 4px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--mint)}
+.mobile-menu .btn{width:100%;margin-top:14px;color:#fff}
+.mobile-menu.open{display:block}
+.hero{background:linear-gradient(180deg,var(--mint-2) 0%,#fff 78%);padding:72px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:600;color:var(--green-dark);box-shadow:var(--shadow);margin-bottom:24px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h1{font-size:clamp(2.35rem,5.6vw,3.7rem);font-weight:900;margin-bottom:20px}
+.hero h1 .hl{color:var(--green)}
+.hero .sub{font-size:1.13rem;color:var(--muted);max-width:520px;margin-bottom:30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.trust-line{font-size:.9rem;color:var(--muted)}
+.trust-line b{color:var(--ink);font-weight:600}
+.phone-zone{position:relative;justify-self:center;width:min(340px,100%);margin:80px 0}
+.float-row{display:contents}
+.phone{background:#111;border-radius:44px;padding:11px;box-shadow:var(--shadow-lg)}
+.phone-screen{background:#efeae2;border-radius:34px;overflow:hidden}
+.wa-head{background:var(--green-deep);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px}
+.wa-avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--green-deep);display:grid;place-items:center;font-weight:800;flex:none}
+.wa-head .nm{font-weight:700;font-size:.95rem;line-height:1.25}
+.wa-head .st{font-size:.78rem;opacity:.85}
+.wa-body{padding:16px 12px 18px;display:flex;flex-direction:column;gap:9px;min-height:330px}
+.bub{max-width:82%;padding:9px 12px;border-radius:12px;font-size:.88rem;line-height:1.45;color:#111b21;box-shadow:0 1px 1px rgba(11,21,18,.12)}
+.bub.in{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.bub.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:3px}
+.bub .meta{display:block;text-align:right;font-size:.68rem;color:#667781;margin-top:3px}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9db3a8;animation:tp 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.wa-input{margin:0 12px 14px;background:#fff;border-radius:999px;padding:11px 18px;color:#8696a0;font-size:.88rem;display:flex;justify-content:space-between;align-items:center}
+.wa-send{background:var(--green);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;flex:none}
+.float-card{position:absolute;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);padding:12px 16px;display:flex;gap:11px;align-items:center;z-index:2}
+.float-card .ic{width:36px;height:36px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-size:1.05rem;flex:none}
+.float-card b{display:block;color:var(--ink);font-size:.88rem;line-height:1.3}
+.float-card span{font-size:.78rem;color:var(--muted)}
+.fc1{bottom:calc(100% + 16px);left:-24px}
+.fc2{top:calc(100% + 16px);right:-24px}
+.trust-strip{padding:34px 0;border-bottom:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.trust-item{display:flex;gap:12px;align-items:flex-start}
+.trust-item .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.trust-item b{display:block;color:var(--ink);font-size:.95rem;line-height:1.35}
+.trust-item span{font-size:.86rem;color:var(--muted)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.card .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--green-dark);background:var(--mint);border-radius:999px;padding:4px 11px;margin-bottom:16px}
+.card h3{font-size:1.28rem;font-weight:800;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.97rem;margin-bottom:18px}
+.checks{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:.93rem}
+.checks li{padding-left:28px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--mint);color:var(--green-dark);font-size:.72rem;font-weight:800;display:grid;place-items:center}
+.mini-chat{background:var(--mint-2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:8px}
+.mini-chat .bub{font-size:.84rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{background:var(--mint-2);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;color:var(--ink)}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.pipe span{background:var(--mint-2);border:1px solid var(--border);border-radius:10px;padding:7px 12px}
+.pipe i{color:var(--green);font-style:normal}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--green-dark);border:1px solid #bcd8cb;background:#fff;border-radius:8px;padding:6px 10px}
+.steps-sec{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.step .num{font-size:2.6rem;font-weight:900;color:#fff;-webkit-text-stroke:1.5px var(--green);line-height:1;margin-bottom:16px}
+.step .kick{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.step h3{font-size:1.22rem;font-weight:800;margin-bottom:10px}
+.step p{color:var(--muted);font-size:.96rem}
+.demo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.demo-points{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:26px}
+.demo-points li{display:flex;gap:13px}
+.demo-points .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1.05rem;flex:none}
+.demo-points b{color:var(--ink)}
+.demo-box{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);overflow:hidden}
+.demo-head{background:var(--green-deep);color:#fff;padding:15px 18px;display:flex;align-items:center;gap:11px}
+.demo-badge{margin-left:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;flex:none}
+.demo-body{background:#efeae2;padding:18px 14px;height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.demo-chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 4px;background:#fff}
+.demo-chips button{background:var(--mint-2);border:1px solid var(--border);border-radius:999px;padding:8px 15px;font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);cursor:pointer}
+.demo-chips button:hover{border-color:var(--green);color:var(--green-dark)}
+.demo-form{display:flex;gap:10px;padding:14px 16px 16px;background:#fff}
+.demo-form input{flex:1;border:1px solid var(--border);border-radius:999px;padding:12px 18px;font:inherit;font-size:.95rem;color:var(--ink);min-width:0}
+.demo-form input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(10,124,92,.18)}
+.demo-note{font-size:.85rem;color:var(--muted);margin-top:14px;text-align:center}
+.price-sec{background:var(--soft)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto}
+.plan{background:#fff;border:1px solid var(--border);border-radius:24px;padding:34px;box-shadow:var(--shadow);position:relative}
+.plan.featured{border:2px solid var(--green)}
+.ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.09em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plan .tier{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.plan h3{font-size:1.45rem;font-weight:800;margin:8px 0 6px}
+.plan .desc{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.price{font-size:3.2rem;font-weight:900;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.price small{font-size:1rem;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan .checks{margin:24px 0 28px}
+.plan .btn{width:100%}
+.price-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:26px}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+details{background:#fff;border:1px solid var(--border);border-radius:16px;padding:4px 22px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.35rem;font-weight:600;color:var(--green);flex:none}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--muted);font-size:.97rem}
+.about-sec{background:var(--mint-2)}
+.about-box{max-width:760px;margin:0 auto;text-align:center}
+.about-box h2{font-size:clamp(1.9rem,4.5vw,2.6rem);font-weight:800;margin-bottom:18px}
+.about-box p{color:var(--muted);font-size:1.05rem;margin-bottom:16px}
+.cta-box{background:var(--green-deep);border-radius:28px;padding:56px 32px;text-align:center;color:#dff0e8;max-width:920px;margin:0 auto}
+.cta-box h2{color:#fff;font-size:clamp(1.8rem,4.5vw,2.5rem);font-weight:800;margin-bottom:14px}
+.cta-box p{max-width:560px;margin:0 auto 28px;color:#bfe0d2}
+.btn-white{background:#fff;color:var(--green-deep)}
+.btn-white:hover{background:var(--mint)}
+.cta-box .alt{margin-top:16px;font-size:.92rem}
+.cta-box .alt a{color:#fff;text-decoration:underline}
+footer{border-top:1px solid var(--border);padding:56px 0 34px;background:#fff}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+.foot-grid p{color:var(--muted);font-size:.93rem;margin-top:14px;max-width:300px}
+.foot-grid h4{color:var(--ink);font-size:.92rem;margin-bottom:14px}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.93rem}
+.foot-grid ul a{color:var(--muted)}
+.foot-grid ul a:hover{color:var(--green)}
+.foot-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:.86rem;color:var(--muted)}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .demo-grid{grid-template-columns:1fr;gap:40px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  section{padding:60px 0}
+  .nav-links,.nav .btn{display:none}
+  .burger{display:grid;place-items:center}
+  .feat-grid,.steps,.price-grid{grid-template-columns:1fr}
+  .hero{padding:48px 0 64px}
+  .hero-ctas .btn{flex:1}
+  .card,.step,.plan{padding:26px 22px}
+  .cta-box{padding:42px 22px}
+}
+@media(max-width:760px){
+  .phone-zone{margin:0}
+  .float-row{display:flex;gap:10px;justify-content:center;margin-top:14px}
+  .float-card{position:static;flex:1 1 0;min-width:0;padding:10px 12px}
+  .float-card .ic{width:32px;height:32px}
+  .float-card b{font-size:.84rem}
+}
+@media(max-width:430px){
+  .trust-grid{grid-template-columns:1fr}
+  .float-card span{display:none}
+  .demo-body{height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
-
-    <!-- Navbar -->
-    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center space-x-2.5">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-slate-950 text-lg">C</div>
-                <span class="font-extrabold text-xl tracking-tight text-white">CHATSETH</span>
-            </a>
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <a href="#features" class="hover:text-white transition">Features</a>
-                <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
-                <a href="#demo" class="hover:text-white transition">Live Demo</a>
-                <a href="#pricing" class="hover:text-white transition">Pricing</a>
-            </div>
-            <div class="flex items-center space-x-3">
-                <button onclick="openModal('accessModal')" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-500/20">
-                    Request Early Access
-                </button>
-            </div>
-        </div>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="CHATSETH home"><span class="logo-mark">C</span>CHATSETH</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <a class="btn btn-green" href="#pricing">Start free</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#features">Features</a>
+    <a href="#demo">Demo</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-green" href="#pricing">Start free</a>
+  </nav>
+</header>
 
-    <!-- Hero Section -->
-    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/30 via-slate-950 to-slate-950"></div>
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-6">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Powered by Generative AI &amp; Serverless Cloud Architecture</span>
-            </div>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-                AI-Powered Conversational Automation for <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-300">Modern Businesses</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Automate customer support, lead qualification, and operational workflows across WhatsApp and Web using intelligent, context-aware AI assistants.
-            </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#demo" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-xl shadow-indigo-600/25">
-                    Try Interactive Demo
-                </a>
-                <button onclick="openModal('accessModal')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition">
-                    Request Early Access
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Features -->
-    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold text-white mb-4">Built for Reliable Customer Operations</h2>
-                <p class="text-slate-400">Everything businesses need to deploy intelligent conversational agents without managing complex infrastructure.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition">
-                    <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold mb-4">24/7</div>
-                    <h3 class="text-lg font-semibold text-white mb-2">AI Customer Support</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Instant, accurate answers trained on your business catalog, FAQs, and documentation in multiple languages.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition">
-                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold mb-4">API</div>
-                    <h3 class="text-lg font-semibold text-white mb-2">Multi-Channel Deployment</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Connect seamlessly with WhatsApp Business Cloud API, web chat widgets, and internal REST endpoints.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition">
-                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold mb-4">AI</div>
-                    <h3 class="text-lg font-semibold text-white mb-2">Smart Lead &amp; Order Flows</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Qualify inbound leads, schedule appointments, and provide automated order status lookups effortlessly.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition">
-                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold mb-4">SEC</div>
-                    <h3 class="text-lg font-semibold text-white mb-2">Scalable Cloud Security</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed">Architected on serverless infrastructure with encrypted webhooks, isolated tenant data, and low latency.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works -->
-    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/30 border-t border-slate-900">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-14">
-                <h2 class="text-3xl font-bold text-white mb-3">How CHATSETH Works</h2>
-                <p class="text-slate-400">Go from setup to automated conversations in three simple steps.</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="relative p-6 rounded-2xl bg-slate-950 border border-slate-800">
-                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Step 01</span>
-                    <h3 class="text-lg font-semibold text-white mt-2 mb-2">Connect Your Channels</h3>
-                    <p class="text-sm text-slate-400">Link your WhatsApp Business webhook or embed our lightweight chat script on your website.</p>
-                </div>
-                <div class="relative p-6 rounded-2xl bg-slate-950 border border-slate-800">
-                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Step 02</span>
-                    <h3 class="text-lg font-semibold text-white mt-2 mb-2">Configure Knowledge &amp; Rules</h3>
-                    <p class="text-sm text-slate-400">Provide your product details, policies, and escalation rules so the AI responds with precision.</p>
-                </div>
-                <div class="relative p-6 rounded-2xl bg-slate-950 border border-slate-800">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Step 03</span>
-                    <h3 class="text-lg font-semibold text-white mt-2 mb-2">Automate &amp; Monitor</h3>
-                    <p class="text-sm text-slate-400">Handle customer queries 24/7 with seamless human handoff whenever complex support is needed.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive AI Preview Sandbox -->
-    <section id="demo" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-900">
-        <div class="max-w-3xl mx-auto">
-            <div class="text-center mb-10">
-                <h2 class="text-3xl font-bold text-white mb-3">Interactive AI Assistant Preview</h2>
-                <p class="text-slate-400">Test how CHATSETH handles real-time customer inquiries across web and messaging channels.</p>
-            </div>
-            <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl">
-                <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                    <div class="flex items-center space-x-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                        <span class="text-sm font-semibold text-white">CHATSETH Assistant (Sandbox)</span>
-                    </div>
-                    <span class="text-xs text-slate-400">Response time: ~0.4s</span>
-                </div>
-                <div id="chatBox" class="p-5 h-72 overflow-y-auto space-y-4 text-sm">
-                    <div class="flex items-start space-x-3">
-                        <div class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">AI</div>
-                        <div class="bg-slate-800 text-slate-200 px-4 py-2.5 rounded-2xl rounded-tl-none max-w-md">
-                            Hello! Welcome to CHATSETH. Choose a sample prompt below or type a question to test automated business responses.
-                        </div>
-                    </div>
-                </div>
-                <div class="px-5 py-3 bg-slate-950/60 border-t border-slate-800 flex flex-wrap gap-2">
-                    <button onclick="sendQuickPrompt('Track my recent order')" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Track Order</button>
-                    <button onclick="sendQuickPrompt('How does WhatsApp integration work?')" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 transition">WhatsApp API</button>
-                    <button onclick="sendQuickPrompt('Tell me about pricing plans')" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Pricing Plans</button>
-                    <button onclick="sendQuickPrompt('Book a product demo')" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Book Demo</button>
-                </div>
-                <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-950 border-t border-slate-800 flex gap-2">
-                    <input id="chatInput" type="text" placeholder="Ask something about CHATSETH..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">Send</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing / Early Access -->
-    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/30 border-t border-slate-900">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-14">
-                <h2 class="text-3xl font-bold text-white mb-3">Simple, Transparent Plans</h2>
-                <p class="text-slate-400">Start building in early access and scale as your message volume grows.</p>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="p-8 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Early Access</span>
-                        <h3 class="text-2xl font-bold text-white mt-2">Starter Beta</h3>
-                        <p class="text-3xl font-extrabold text-white mt-4">$0 <span class="text-sm font-normal text-slate-400">/ month</span></p>
-                        <p class="text-sm text-slate-400 mt-2">Ideal for startups and SMBs testing AI customer workflows.</p>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-300">
-                            <li>✓ Up to 1,000 AI messages / month</li>
-                            <li>✓ Web Chat Widget &amp; Sandbox Access</li>
-                            <li>✓ Custom FAQ &amp; Knowledge Base</li>
-                            <li>✓ Email Support</li>
-                        </ul>
-                    </div>
-                    <button onclick="openModal('accessModal')" class="mt-8 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">
-                        Join Beta Waitlist
-                    </button>
-                </div>
-                <div class="p-8 rounded-2xl bg-slate-950 border border-indigo-500/50 flex flex-col justify-between relative">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Production</span>
-                        <h3 class="text-2xl font-bold text-white mt-2">Growth Business</h3>
-                        <p class="text-3xl font-extrabold text-white mt-4">$49 <span class="text-sm font-normal text-slate-400">/ month</span></p>
-                        <p class="text-sm text-slate-400 mt-2">Full WhatsApp Business API &amp; custom webhook automation.</p>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-300">
-                            <li>✓ 25,000+ AI messages / month</li>
-                            <li>✓ Official WhatsApp Cloud API Integration</li>
-                            <li>✓ Custom REST API &amp; CRM Webhooks</li>
-                            <li>✓ Priority Engineering Support</li>
-                        </ul>
-                    </div>
-                    <button onclick="openModal('accessModal')" class="mt-8 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition">
-                        Request Production Access
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Business Footer -->
-    <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800 bg-slate-950 text-sm text-slate-400">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
-            <div>
-                <div class="flex items-center space-x-2 mb-3">
-                    <div class="w-6 h-6 rounded bg-indigo-500 flex items-center justify-center font-bold text-slate-950 text-xs">C</div>
-                    <span class="font-bold text-white text-base">CHATSETH</span>
-                </div>
-                <p class="text-slate-400 leading-relaxed">
-                    AI-powered conversational automation platform helping businesses streamline customer support and messaging workflows.
-                </p>
-            </div>
-            <div>
-                <h4 class="font-semibold text-white mb-3">Registered Business &amp; Contact</h4>
-                <p>Entity: <span class="text-slate-200">CHATSETH</span></p>
-                <p>Location: <span class="text-slate-200">Bindki, Fatehpur, Uttar Pradesh, India</span></p>
-                <p class="mt-2">Founder: <a href="mailto:founder@chatseth.com" class="text-indigo-400 hover:underline">founder@chatseth.com</a></p>
-                <p>Support: <a href="mailto:support@chatseth.com" class="text-indigo-400 hover:underline">support@chatseth.com</a></p>
-            </div>
-            <div>
-                <h4 class="font-semibold text-white mb-3">Legal &amp; Compliance</h4>
-                <ul class="space-y-2">
-                    <li><button onclick="openModal('privacyModal')" class="hover:text-white transition">Privacy Policy</button></li>
-                    <li><button onclick="openModal('termsModal')" class="hover:text-white transition">Terms of Service</button></li>
-                    <li><a href="mailto:support@chatseth.com" class="hover:text-white transition">Report Abuse / Contact</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
-            <p>&copy; 2026 CHATSETH. All rights reserved.</p>
-            <p class="mt-2 sm:mt-0">Bindki, Fatehpur, UP, India &bull; chatseth.com</p>
-        </div>
-    </footer>
-
-    <!-- Early Access Modal -->
-    <div id="accessModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-white">Request Early Access</h3>
-                <button onclick="closeModal('accessModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
-            </div>
-            <p class="text-sm text-slate-400 mb-4">Enter your work email and use case, or reach out directly to <a href="mailto:founder@chatseth.com" class="text-indigo-400 underline">founder@chatseth.com</a>.</p>
-            <form onsubmit="submitAccessForm(event)" class="space-y-3">
-                <input type="email" required placeholder="you@company.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white">
-                <textarea required rows="3" placeholder="Tell us about your WhatsApp or web automation use case..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white"></textarea>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm">Submit Request</button>
-            </form>
-        </div>
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span>Early access · Starter Beta is free</span>
+      <h1>Customer ke sawal, <span class="hl">jawab turant.</span> Din ho ya raat.</h1>
+      <p class="sub">CHATSETH automates customer support, lead qualification, and operational workflows across WhatsApp and Web — with intelligent, context-aware AI assistants trained on your business.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-green" href="#demo">Try live demo</a>
+        <a class="btn btn-ghost" href="#pricing">See pricing</a>
+      </div>
+      <p class="trust-line"><b>No credit card</b> for the Starter Beta · Powered by generative AI &amp; serverless cloud architecture</p>
     </div>
-
-    <!-- Privacy Policy Modal -->
-    <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 max-h-[80vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-white">Privacy Policy</h3>
-                <button onclick="closeModal('privacyModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
-            </div>
-            <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
-                <p><strong>Effective Date:</strong> November 2026</p>
-                <p>CHATSETH ("we", "our", or "us"), operating from Bindki, Fatehpur, Uttar Pradesh, India, respects your privacy and is committed to protecting business and user data processed through our platform.</p>
-                <p><strong>Data Collection:</strong> We collect business contact information (name, email, company details) and conversational payloads strictly to provide AI automation services requested by our customers.</p>
-                <p><strong>Security &amp; Retention:</strong> All API communications are encrypted in transit via TLS. We do not sell customer data to third parties. For data deletion or privacy inquiries, contact <a href="mailto:support@chatseth.com" class="text-indigo-400 underline">support@chatseth.com</a>.</p>
-            </div>
+    <div class="phone-zone" aria-label="Example WhatsApp conversation with CHATSETH">
+      <div class="phone"><div class="phone-screen">
+        <div class="wa-head"><span class="wa-avatar">C</span><div><div class="nm">CHATSETH Assistant</div><div class="st">● Online — replies instantly</div></div></div>
+        <div class="wa-body">
+          <div class="bub in">Hi! Do you deliver to my area? 🙏<span class="meta">10:42 PM</span></div>
+          <div class="bub out">Hello! Yes, we deliver in your area. 🚚 Share your pincode and I'll confirm the exact delivery date.<span class="meta">CHATSETH AI · ~0.4s ✓✓</span></div>
+          <div class="bub in">110001. And what are your prices?<span class="meta">10:43 PM</span></div>
+          <div class="bub out">Delivery to 110001 takes 2 days. Our plans start free — want the full price list here?<span class="meta">CHATSETH AI · ~0.4s ✓✓</span></div>
+          <div class="bub in typing" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
+        <div class="wa-input"><span>Message…</span><span class="wa-send">↑</span></div>
+      </div></div>
+      <div class="float-row">
+        <div class="float-card fc1"><span class="ic">🎯</span><div><b>Lead qualified</b><span>Budget &amp; timeline captured</span></div></div>
+        <div class="float-card fc2"><span class="ic">📦</span><div><b>Order update sent</b><span>Automatically, on WhatsApp</span></div></div>
+      </div>
     </div>
+  </div>
+</div>
 
-    <!-- Terms of Service Modal -->
-    <div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 max-h-[80vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-white">Terms of Service</h3>
-                <button onclick="closeModal('termsModal')" class="text-slate-400 hover:text-white text-xl">&times;</button>
-            </div>
-            <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
-                <p><strong>Last Updated:</strong> November 2026</p>
-                <p>By accessing or using CHATSETH (https://chatseth.com), you agree to use our AI conversational tools in compliance with applicable laws, WhatsApp Business policies, and anti-spam regulations.</p>
-                <p><strong>Service Availability:</strong> Early access features are provided on an "as-is" basis while we expand production capacity. Businesses remain responsible for the accuracy of custom knowledge bases uploaded to their assistants.</p>
-                <p>For legal or contractual questions, contact <a href="mailto:founder@chatseth.com" class="text-indigo-400 underline">founder@chatseth.com</a>.</p>
-            </div>
+<div class="trust-strip">
+  <div class="wrap trust-grid">
+    <div class="trust-item rv"><span class="ic">🕐</span><div><b>24/7 replies</b><span>Raat 3 baje bhi jawab ready</span></div></div>
+    <div class="trust-item rv"><span class="ic">🙋</span><div><b>Human handoff</b><span>Complex sawal seedha aapki team ko</span></div></div>
+    <div class="trust-item rv"><span class="ic">💬</span><div><b>WhatsApp + Web</b><span>Ek assistant, har channel par</span></div></div>
+    <div class="trust-item rv"><span class="ic">🔒</span><div><b>Encrypted webhooks</b><span>Isolated data per business</span></div></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Why CHATSETH</span>
+      <h2>Built for reliable customer operations</h2>
+      <p>Everything businesses need to deploy intelligent conversational agents — without managing complex infrastructure.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="card rv">
+        <span class="tag">24/7</span>
+        <h3>AI Customer Support</h3>
+        <p>Instant, accurate answers trained on your business catalog, FAQs, and documentation — in multiple languages, around the clock.</p>
+        <div class="mini-chat">
+          <div class="bub in">Bhaiya, Sunday ko shop open hai?</div>
+          <div class="bub out">Haan! Sunday 10 AM – 8 PM open hai. Kuch aur help chahiye? 😊</div>
         </div>
+        <ul class="checks">
+          <li>Trained on your own catalog &amp; policies</li>
+          <li>Multi-language customer replies</li>
+          <li>Seamless handoff to a human when needed</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <span class="tag">API</span>
+        <h3>Multi-Channel Deployment</h3>
+        <p>Connect seamlessly with the WhatsApp Business Cloud API, web chat widgets, and your internal REST endpoints.</p>
+        <div class="chips">
+          <span class="chip">💬 WhatsApp API</span>
+          <span class="chip">🌐 Web widget</span>
+          <span class="chip">🔌 REST</span>
+          <span class="chip">🪝 Webhooks</span>
+        </div>
+        <ul class="checks">
+          <li>Official WhatsApp Business Cloud API</li>
+          <li>Lightweight script for your website</li>
+          <li>REST endpoints for internal tools</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <span class="tag">AI</span>
+        <h3>Smart Lead &amp; Order Flows</h3>
+        <p>Qualify inbound leads, schedule appointments, and give automated order-status updates — effortlessly, inside the chat.</p>
+        <div class="pipe"><span>New lead</span><i>→</i><span>Qualified</span><i>→</i><span>Appointment booked</span><i>→</i><span>Order updates</span></div>
+        <ul class="checks">
+          <li>Lead qualification questions, automatically</li>
+          <li>Appointment scheduling in conversation</li>
+          <li>Order status lookups for customers</li>
+        </ul>
+      </article>
+      <article class="card rv">
+        <span class="tag">SEC</span>
+        <h3>Scalable Cloud Security</h3>
+        <p>Architected on serverless infrastructure with encrypted webhooks, isolated tenant data, and low latency at any scale.</p>
+        <div class="badges"><span class="badge">ENCRYPTED</span><span class="badge">ISOLATED</span><span class="badge">SERVERLESS</span></div>
+        <ul class="checks">
+          <li>Encrypted webhooks on every event</li>
+          <li>Isolated data for every business</li>
+          <li>Serverless scale, low latency</li>
+        </ul>
+      </article>
     </div>
+  </div>
+</section>
 
-    <script>
-        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+<section class="steps-sec" id="how">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">How CHATSETH works</span>
+      <h2>Live in three simple steps</h2>
+      <p>Go from setup to automated conversations without an engineering team. Bas 3 step — phir customer khush, aap chill. 😎</p>
+    </div>
+    <div class="steps">
+      <article class="step rv">
+        <div class="num">01</div>
+        <div class="kick">Step one · Jodo 🔗</div>
+        <h3>Connect your channels</h3>
+        <p>Link your WhatsApp Business webhook, or embed our lightweight chat script on your website in minutes.</p>
+      </article>
+      <article class="step rv">
+        <div class="num">02</div>
+        <div class="kick">Step two · Sikhao 🧠</div>
+        <h3>Configure knowledge &amp; rules</h3>
+        <p>Provide your product details, policies, and escalation rules so the AI responds with precision — in your voice.</p>
+      </article>
+      <article class="step rv">
+        <div class="num">03</div>
+        <div class="kick">Step three · Chalao 🚀</div>
+        <h3>Automate &amp; monitor</h3>
+        <p>Handle customer queries 24/7, with seamless human handoff whenever complex support is needed.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-        function submitAccessForm(e) {
-            e.preventDefault();
-            closeModal('accessModal');
-            alert('Thank you! Your early access request has been recorded. Our team at founder@chatseth.com will reach out shortly.');
-        }
+<section id="demo">
+  <div class="wrap demo-grid">
+    <div class="rv">
+      <span class="eyebrow">Interactive preview</span>
+      <h2 style="font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:800;margin-bottom:14px">Don't take our word for it. Chat with it.</h2>
+      <p style="color:var(--muted);font-size:1.06rem">Test how CHATSETH handles real-time customer inquiries across web and messaging channels.</p>
+      <ul class="demo-points">
+        <li><span class="ic">⚡</span><div><b>Instant answers, day or night</b> — raat 3 baje bhi reply ready.</div></li>
+        <li><span class="ic">🙋</span><div><b>Complex sawal?</b> Human handoff with full conversation context.</div></li>
+        <li><span class="ic">🧠</span><div><b>Trained on your catalog, FAQs, and policies</b> — not generic scripts.</div></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <div class="demo-box">
+        <div class="demo-head">
+          <span class="wa-avatar">C</span>
+          <div><div class="nm" style="font-weight:700;font-size:.95rem;line-height:1.25">CHATSETH Assistant</div><div class="st" style="font-size:.78rem;opacity:.85">● Online — replies instantly</div></div>
+          <span class="demo-badge">DEMO · ~0.4s</span>
+        </div>
+        <div class="demo-body" id="demoBody" aria-live="polite">
+          <div class="bub out">Hello! Welcome to CHATSETH. Choose a sample prompt below or type a question to test automated business responses.<span class="meta">CHATSETH AI · DEMO</span></div>
+        </div>
+        <div class="demo-chips">
+          <button type="button" data-q="What are your prices?">💰 What are your prices?</button>
+          <button type="button" data-q="Track my order">📦 Track my order</button>
+          <button type="button" data-q="Book an appointment">📅 Book an appointment</button>
+          <button type="button" data-q="Talk to a human">🙋 Talk to a human</button>
+        </div>
+        <form class="demo-form" id="demoForm">
+          <input id="demoInput" type="text" placeholder="Type your question" aria-label="Type your question" autocomplete="off">
+          <button class="btn btn-green" type="submit">Send</button>
+        </form>
+      </div>
+      <p class="demo-note">This demo runs in your browser with sample responses. The real CHATSETH assistant is trained on your catalog, FAQs, and policies.</p>
+    </div>
+  </div>
+</section>
 
-        function getBotReply(text) {
-            const q = text.toLowerCase();
-            if (q.includes('order') || q.includes('track')) {
-                return "Order #CS-8492 is currently out for delivery and scheduled to arrive today by 6:00 PM. Would you like live tracking notifications on WhatsApp?";
-            }
-            if (q.includes('whatsapp') || q.includes('api')) {
-                return "CHATSETH connects directly to the official WhatsApp Business Cloud API via webhooks, allowing instant AI responses, catalog lookups, and human agent handoff.";
-            }
-            if (q.includes('price') || q.includes('pricing') || q.includes('plan')) {
-                return "We offer a free Starter Beta plan (up to 1,000 AI messages/month) and a Production Growth plan at $49/month with full WhatsApp API and custom webhook support.";
-            }
-            if (q.includes('demo') || q.includes('book')) {
-                return "We'd love to show you a tailored walkthrough! Click 'Request Early Access' at the top or email founder@chatseth.com to schedule a live demo.";
-            }
-            return "Thanks for testing CHATSETH! In production, this assistant connects to your business knowledge base and APIs to answer customer questions automatically 24/7.";
-        }
+<section class="price-sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, transparent plans</h2>
+      <p>Start building in early access and scale as your message volume grows.</p>
+    </div>
+    <div class="price-grid">
+      <article class="plan rv">
+        <span class="tier">Early Access</span>
+        <h3>Starter Beta</h3>
+        <p class="desc">Ideal for startups and SMBs testing AI customer workflows.</p>
+        <div class="price">$0 <small>/ month</small></div>
+        <ul class="checks">
+          <li>Up to 1,000 AI messages / month</li>
+          <li>Web chat widget &amp; sandbox access</li>
+          <li>Custom FAQ &amp; knowledge base</li>
+          <li>Email support</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:support@chatseth.com?subject=CHATSETH%20Starter%20Beta">Start free</a>
+      </article>
+      <article class="plan featured rv">
+        <span class="ribbon">FOR GROWING BUSINESSES</span>
+        <span class="tier">Production</span>
+        <h3>Growth Business</h3>
+        <p class="desc">Full WhatsApp Business API &amp; custom webhook automation.</p>
+        <div class="price">$49 <small>/ month</small></div>
+        <ul class="checks">
+          <li>25,000+ AI messages / month</li>
+          <li>Official WhatsApp Cloud API integration</li>
+          <li>Custom REST API &amp; CRM webhooks</li>
+          <li>Priority engineering support</li>
+        </ul>
+        <a class="btn btn-green" href="mailto:support@chatseth.com?subject=CHATSETH%20Growth%20Business">Talk to us →</a>
+      </article>
+    </div>
+    <p class="price-note">No credit card needed for the Starter Beta · Cancel anytime · Questions? <a href="mailto:support@chatseth.com">support@chatseth.com</a></p>
+  </div>
+</section>
 
-        function appendMessage(sender, text) {
-            const box = document.getElementById('chatBox');
-            const wrapper = document.createElement('div');
-            if (sender === 'user') {
-                wrapper.className = "flex justify-end";
-                wrapper.innerHTML = `<div class="bg-indigo-600 text-white px-4 py-2.5 rounded-2xl rounded-tr-none max-w-md">${text}</div>`;
-            } else {
-                wrapper.className = "flex items-start space-x-3";
-                wrapper.innerHTML = `<div class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">AI</div><div class="bg-slate-800 text-slate-200 px-4 py-2.5 rounded-2xl rounded-tl-none max-w-md">${text}</div>`;
-            }
-            box.appendChild(wrapper);
-            box.scrollTop = box.scrollHeight;
-        }
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <details class="rv"><summary>What does CHATSETH actually do?</summary><p>CHATSETH is an AI conversational automation platform for businesses. It answers customer questions, qualifies leads, schedules appointments, and shares order updates across WhatsApp and your website — trained on your own catalog, FAQs, and policies.</p></details>
+      <details class="rv"><summary>Do I need technical skills to set it up?</summary><p>No. Connect your WhatsApp Business number or paste one lightweight script on your website, add your product details and policies, and the assistant starts replying. For custom integrations, REST APIs and CRM webhooks are available on the Growth plan.</p></details>
+      <details class="rv"><summary>What happens when the AI can't answer?</summary><p>The conversation is handed over to a human on your team with full context, based on the escalation rules you configure. Customers never hit a dead end.</p></details>
+      <details class="rv"><summary>Is my business data safe?</summary><p>CHATSETH is architected on serverless cloud infrastructure with encrypted webhooks and isolated tenant data, so each business's information stays separate. See our <a href="privacy.html">Privacy Policy</a> for details.</p></details>
+      <details class="rv"><summary>Can I start for free?</summary><p>Yes. The Starter Beta is free during early access and includes up to 1,000 AI messages per month with the web chat widget, so you can test real customer workflows before upgrading.</p></details>
+    </div>
+  </div>
+</section>
 
-        function sendQuickPrompt(text) {
-            appendMessage('user', text);
-            setTimeout(() => appendMessage('ai', getBotReply(text)), 350);
-        }
+<section class="about-sec" id="about">
+  <div class="wrap about-box rv">
+    <span class="eyebrow">About CHATSETH</span>
+    <h2>Built so no customer ever waits for a reply</h2>
+    <p>Small businesses lose customers every day — not because their product is weak, but because nobody replied in time. CHATSETH exists to fix that: an AI assistant that knows your business, answers instantly on WhatsApp and the web, and brings a human in the moment it matters.</p>
+    <p>We're currently in early access, onboarding businesses that want to automate support and lead handling without hiring a bigger team or managing complex infrastructure.</p>
+    <p><a href="mailto:support@chatseth.com">✉ support@chatseth.com</a> · <a href="mailto:founder@chatseth.com">founder@chatseth.com</a></p>
+  </div>
+</section>
 
-        function handleChatSubmit(e) {
-            e.preventDefault();
-            const input = document.getElementById('chatInput');
-            const text = input.value.trim();
-            if (!text) return;
-            input.value = '';
-            sendQuickPrompt(text);
-        }
-    </script>
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <h2>Ready to answer every customer, instantly?</h2>
+      <p>Join CHATSETH early access and put an AI assistant on your WhatsApp and website. Tell us about your business — we reply personally.</p>
+      <a class="btn btn-white" href="mailto:support@chatseth.com?subject=CHATSETH%20Early%20Access">Get early access →</a>
+      <p class="alt">Prefer email? Write to <a href="mailto:support@chatseth.com">support@chatseth.com</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">C</span>CHATSETH</a>
+        <p>AI-powered conversational automation for WhatsApp and Web. Support, leads, and workflows — handled instantly, 24/7.</p>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#demo">Interactive demo</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="mailto:support@chatseth.com">support@chatseth.com</a></li>
+        <li><a href="mailto:founder@chatseth.com">founder@chatseth.com</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CHATSETH · [FILL: legal entity name] · [FILL: City, Country]</span>
+      <span>Powered by generative AI &amp; serverless cloud architecture</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* mobile menu */
+  var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰';
+    });
+  });
+  /* reveal on scroll */
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
+  if(reduced||!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+  /* demo chat */
+  var body=document.getElementById('demoBody'),
+      form=document.getElementById('demoForm'),
+      input=document.getElementById('demoInput');
+  function replyFor(q){
+    q=q.toLowerCase();
+    if(/price|pricing|cost|plan|charge|rate|kitna|daam/.test(q))
+      return "Our Starter Beta is free ($0/month, up to 1,000 AI messages). Growth Business is $49/month with 25,000+ messages, WhatsApp Cloud API, and CRM webhooks. Want me to help you pick?";
+    if(/order|track|delivery|deliver|parcel|shipment/.test(q))
+      return "Sure! Share your order ID and I'll check the latest status right here. In the real assistant, this lookup happens automatically from your store data. 📦";
+    if(/book|appointment|schedule|slot|meeting/.test(q))
+      return "Happy to book that for you. Which day and time suits you? The real assistant checks your calendar and confirms inside the chat. 📅";
+    if(/human|agent|person|call|support team|aadmi|insaan/.test(q))
+      return "Of course — connecting you to a human on the team with this full conversation as context. In the real assistant, handoff follows the escalation rules you configure. 🙋";
+    if(/refund|return|money back|paisa wapas/.test(q))
+      return "Sorry about that. Refunds follow the business's own policy — the real assistant answers from your configured refund rules and can hand over to a human anytime.";
+    if(/whatsapp/.test(q))
+      return "Yes — CHATSETH connects with the official WhatsApp Business Cloud API on the Growth plan, plus a web chat widget and REST webhooks.";
+    if(/hi|hello|hey|namaste|salam/.test(q))
+      return "Hello! 👋 Ask me about pricing, order tracking, booking, or type 'human' to talk to a person.";
+    return "Good question! In the real CHATSETH, I'd answer that from your catalog, FAQs, and policies. Try asking about prices, order tracking, booking, or type 'human'.";
+  }
+  function addBubble(text,cls,meta){
+    var d=document.createElement('div');
+    d.className='bub '+cls;
+    d.textContent=text;
+    if(meta){
+      var m=document.createElement('span');
+      m.className='meta';m.textContent=meta;d.appendChild(m);
+    }
+    body.appendChild(d);
+    body.scrollTop=body.scrollHeight;
+    return d;
+  }
+  function ask(q){
+    q=(q||'').trim();
+    if(!q)return;
+    addBubble(q,'in');
+    var t=document.createElement('div');
+    t.className='bub out typing';
+    t.innerHTML='<i></i><i></i><i></i>';
+    body.appendChild(t);
+    body.scrollTop=body.scrollHeight;
+    setTimeout(function(){
+      t.remove();
+      addBubble(replyFor(q),'out','CHATSETH AI · DEMO');
+    },reduced?60:650);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    ask(input.value);
+    input.value='';
+    input.focus();
+  });
+  document.querySelectorAll('.demo-chips button').forEach(function(b){
+    b.addEventListener('click',function(){ask(b.getAttribute('data-q'));});
+  });
+})();
+</script>
+
 </body>
 </html>
